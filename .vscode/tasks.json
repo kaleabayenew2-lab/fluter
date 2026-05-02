@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Flutter: Build Android APK → kaleab (release)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/build_apk.ps1 -mode release",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Flutter: Build Android APK → kaleab (debug)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/build_apk.ps1 -mode debug",
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flutter: Build Android APK (terminal) - release",
+      "type": "shell",
+      "command": "scripts\\build_android.bat release",
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flutter: Build Android APK (terminal) - debug",
+      "type": "shell",
+      "command": "scripts\\build_android.bat debug",
+      "group": "none",
+      "problemMatcher": []
+    }
+  ]
+}
