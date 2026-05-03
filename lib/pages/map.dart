@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../widgets/app_drawer.dart';
 import '../widgets/top_notification.dart';
+import '../tailwind.dart';
 
 // Simple UpscalingTileProvider: use `dynamic` for options to avoid tight
 // coupling to tile-layer option classes across flutter_map versions.
@@ -638,7 +639,7 @@ class _MapPageState extends State<MapPage> {
   }
 
   Future<void> _load() async {
-    final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+    final bases = ['https://backend-6tzt.onrender.com'];
     for (final b in bases) {
       try {
         final baseUri = Uri.tryParse(b);

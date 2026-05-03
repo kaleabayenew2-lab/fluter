@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import '../tailwind.dart';
 
 class FacilityDetailPage extends StatelessWidget {
   final Map<String, dynamic> facility;

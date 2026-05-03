@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../tailwind.dart';
 
 class LegalPage extends StatelessWidget {
   const LegalPage({super.key});
@@ -6,15 +7,18 @@ class LegalPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About & Legal')),
+      appBar: AppBar(
+        title: Text('About & Legal', style: AppTailwind.heading2),
+        backgroundColor: AppTailwind.primaryBlue,
+      ),
       body: const Padding(
-        padding: EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(AppTailwind.spacing4),
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('About GondarMedLocate',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              SizedBox(height: 8),
+                  style: AppTailwind.heading2),
+              SizedBox(height: AppTailwind.spacing2),
               Text('• Privacy Policy'),
               Text('• Terms of Service'),
               Text('• Open Source Licenses'),

@@ -28,7 +28,9 @@ class NotificationCenter {
     try {
       latest.value = Map<String, dynamic>.from(n);
       unreadCount.value = (unreadCount.value ?? 0) + 1;
-    } catch (e) {}
+    } catch (e) {
+      // Handle error silently
+    }
   }
 
   static void markReadLocally(String id) {

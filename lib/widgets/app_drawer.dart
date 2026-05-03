@@ -13,6 +13,14 @@ import '../pages/help.dart';
 import '../pages/feedback.dart';
 import '../pages/about.dart';
 import '../pages/chat.dart';
+import '../pages/booking_page.dart';
+import '../pages/community.dart';
+import '../pages/history_page.dart';
+import '../pages/legal.dart';
+import '../pages/notifications.dart';
+import '../pages/reports.dart';
+import '../pages/saved_facilities.dart';
+import '../pages/secondary.dart';
 
 class AppDrawer extends StatefulWidget {
   final void Function(int)? onSelectTab;
@@ -324,6 +332,78 @@ class _AppDrawerState extends State<AppDrawer> {
                       Navigator.pop(context);
                       Navigator.of(context).push(
                           MaterialPageRoute(builder: (_) => const AboutPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.calendar_today),
+                    title: const Text('Bookings'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const BookingPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.people),
+                    title: const Text('Community'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const CommunityPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.history),
+                    title: const Text('History'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const HistoryPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.notifications),
+                    title: const Text('Notifications'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const NotificationsPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.bookmark),
+                    title: const Text('Saved Facilities'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const SavedFacilitiesPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.assessment),
+                    title: const Text('Reports'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const ReportsPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.gavel),
+                    title: const Text('Legal'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const LegalPage()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.more_horiz),
+                    title: const Text('Secondary'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const SecondaryFeaturesPage()));
                     },
                   ),
                 ],

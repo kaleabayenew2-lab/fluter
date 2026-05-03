@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'auth_forms.dart';
+import '../tailwind.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -7,25 +8,29 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
+      appBar: AppBar(
+        title: Text('Login', style: AppTailwind.heading2),
+        backgroundColor: AppTailwind.primaryBlue,
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
           child: Card(
             elevation: 4,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppTailwind.radiusMedium),
+            ),
             child: Padding(
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.all(AppTailwind.spacing6),
               child: SingleChildScrollView(
                 padding: EdgeInsets.zero,
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.login,
                       size: 48, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppTailwind.spacing3),
                   const Text('Sign in to continue',
-                      style: TextStyle(fontSize: 18)),
-                  const SizedBox(height: 12),
+                      style: AppTailwind.heading1),
+                  const SizedBox(height: AppTailwind.spacing3),
                   const LoginForm(),
                 ]),
               ),

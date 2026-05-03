@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../widgets/app_drawer.dart';
 import '../services/auth.dart';
 import '../services/api.dart';
+import '../tailwind.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -192,6 +193,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
     return Scaffold(
       drawer: const AppDrawer(),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'favorites_add_fab',
         icon: const Icon(Icons.add),
         label: const Text('Add favorite'),
         onPressed: _openAddFavoriteSheet,

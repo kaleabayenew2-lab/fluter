@@ -35,6 +35,10 @@ dependencies:
   # Auth
   google_sign_in: ^7.2.0
   intl: ^0.20.2
+  
+  # UI Utilities
+  flutter_svg: ^2.0.9
+  permission_handler: ^11.0.1
 
 dev_dependencies:
   flutter_test:
@@ -43,3 +47,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/

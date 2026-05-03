@@ -66,7 +66,6 @@ class _TopNotificationState extends State<TopNotification>
 
   @override
   Widget build(BuildContext context) {
-    final topPadding = MediaQuery.of(context).viewPadding.top + 8;
     return Positioned(
       top: 0,
       left: 0,
@@ -84,7 +83,7 @@ class _TopNotificationState extends State<TopNotification>
                   borderRadius: BorderRadius.circular(8),
                   boxShadow: [
                     BoxShadow(
-                        color: Colors.black.withOpacity(0.25), blurRadius: 8)
+                        color: Colors.black.withValues(alpha: 0.25), blurRadius: 8)
                   ],
                 ),
                 padding:

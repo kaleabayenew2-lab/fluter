@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../tailwind.dart';
 
 class SecondaryFeaturesPage extends StatelessWidget {
   const SecondaryFeaturesPage({super.key});
@@ -6,15 +7,18 @@ class SecondaryFeaturesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Additional Features')),
+      appBar: AppBar(
+        title: Text('Additional Features', style: AppTailwind.heading2),
+        backgroundColor: AppTailwind.primaryBlue,
+      ),
       body: const Padding(
-        padding: EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(AppTailwind.spacing4),
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Secondary Features',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              SizedBox(height: 8),
+                  style: AppTailwind.heading2),
+              SizedBox(height: AppTailwind.spacing2),
               Text('• Appointments (if integrated)'),
               Text('• Medicine Price Checker'),
               Text('• Vaccination Schedules'),

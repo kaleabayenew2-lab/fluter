@@ -20,6 +20,7 @@ import '../widgets/app_drawer.dart';
 import '../services/auth.dart';
 import 'emergency.dart';
 import 'chat.dart';
+import '../tailwind.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -44,10 +45,10 @@ class HomePageState extends State<HomePage> {
   String? _pharmacyTypeFilter;
   String? _hospitalOwnershipFilter;
   String? _pharmacyOwnershipFilter;
+  String _ownershipFilter = 'any';
   int? _radiusMeters;
   bool _showAllFacilities = false;
   final Set<String> _serviceFilters = <String>{};
-  String _ownershipFilter = 'any';
 
   // Ads / highlights
   List<Map<String, String>> _adsList = [];
@@ -113,7 +114,7 @@ class HomePageState extends State<HomePage> {
 
   // --- Ads / Highlights ---
   Future<void> _fetchAds() async {
-    final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+    final bases = ['https://backend-6tzt.onrender.com'];
     for (final b in bases) {
       try {
         var uri = Uri.parse('$b/api/ads');
@@ -153,7 +154,7 @@ class HomePageState extends State<HomePage> {
     final out = <Map<String, String>>[];
     // Popular searches (simple frequency over services)
     final freq = <String, int>{};
-    for (final f in _all) {
+    for (final facility in _all) {
       void addSvc(Object? v) {
         if (v == null) return;
         if (v is String) {
@@ -170,6 +171,8 @@ class HomePageState extends State<HomePage> {
                 (freq[e.toString().toLowerCase()] ?? 0) + 1;
           }
       }
+      addSvc(facility['services']);
+      addSvc(facility['rating']);
     }
     int count = 0;
     double total = 0.0;
@@ -812,7 +815,7 @@ class HomePageState extends State<HomePage> {
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+    final bases = ['https://backend-6tzt.onrender.com'];
     for (final b in bases) {
       try {
         final uri = Uri.parse('$b/api/facilities');
@@ -1016,7 +1019,7 @@ class HomePageState extends State<HomePage> {
       if (conn == ConnectivityResult.none) return false;
     } catch (_) {}
     try {
-      final uri = Uri.parse('${Api.BASE}/facilities');
+      final uri = Uri.parse('${Api.baseUrl}/facilities');
       final resp = await http.get(uri).timeout(const Duration(seconds: 4));
       return resp.statusCode >= 200 && resp.statusCode < 500;
     } catch (_) {}
@@ -1207,7 +1210,7 @@ class HomePageState extends State<HomePage> {
     final uid = _auth.user?['id'] ?? _auth.user?['_id'];
     List<Map<String, dynamic>> serverMsgs = [];
     if (uid != null) {
-      final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+      final bases = ['https://backend-6tzt.onrender.com'];
       for (final b in bases) {
         try {
           final uri = Uri.parse('$b/api/chat/messages')
@@ -1347,7 +1350,7 @@ class HomePageState extends State<HomePage> {
           ScrollController? chatScrollController;
           if (socket == null) {
             try {
-              final url = 'http://10.0.2.2:5000';
+              final url = 'https://backend-6tzt.onrender.com';
               socket = IO.io(url, <String, dynamic>{
                 'transports': ['websocket'],
                 'autoConnect': false,
@@ -1643,7 +1646,7 @@ class HomePageState extends State<HomePage> {
               if (result == null || result.files.isEmpty) return;
               final picked = result.files.first;
               // try both bases
-              final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+              final bases = ['https://backend-6tzt.onrender.com'];
               Map<String, dynamic>? uploaded;
               for (final b in bases) {
                 try {
@@ -1860,7 +1863,7 @@ class HomePageState extends State<HomePage> {
                 if (selected.contains(id)) ids.add(id);
               } catch (_) {}
             }
-            final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+            final bases = ['https://backend-6tzt.onrender.com'];
             for (final id in ids) {
               for (final b in bases) {
                 try {
@@ -1922,7 +1925,7 @@ class HomePageState extends State<HomePage> {
                 if (selected.contains(id)) ids.add(id);
               } catch (_) {}
             }
-            final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+            final bases = ['https://backend-6tzt.onrender.com'];
             bool serverFlagged = false;
             if (conversationId != null && ids.isNotEmpty) {
               final reason = 'flagged messages: ${ids.join(',')}';
@@ -2008,7 +2011,7 @@ class HomePageState extends State<HomePage> {
               _saveChatCache(uidStr, msgs);
             } catch (_) {}
             ctl.clear();
-            final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+            final bases = ['https://backend-6tzt.onrender.com'];
             for (final b in bases) {
               try {
                 final uri = Uri.parse('$b/api/chat/messages');
@@ -2516,6 +2519,7 @@ class HomePageState extends State<HomePage> {
         clipBehavior: Clip.none,
         children: [
           FloatingActionButton(
+              heroTag: 'home_chat_fab',
               onPressed: _openChatBot,
               backgroundColor: Theme.of(context).colorScheme.secondary,
               tooltip: 'Chat with assistant',

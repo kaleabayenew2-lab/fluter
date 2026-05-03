@@ -29,7 +29,7 @@ subprojects {
 }
 
 /* =========================
-   ALIGN JAVA + KOTLIN → JVM 11
+   ALIGN JAVA + KOTLIN → JVM 17
    ========================= */
 
 subprojects {
@@ -43,11 +43,11 @@ subprojects {
         }
     }
 
-    // Kotlin compile config → JVM 11
+    // Kotlin compile config → JVM 17
     val configureKotlin: () -> Unit = {
         tasks.withType(KotlinCompile::class.java).configureEach {
             compilerOptions {
-                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
                 freeCompilerArgs.addAll(listOf("-Xjvm-default=all"))
             }
         }
@@ -56,10 +56,29 @@ subprojects {
     plugins.withId("org.jetbrains.kotlin.android") { configureKotlin() }
     plugins.withId("org.jetbrains.kotlin.jvm") { configureKotlin() }
 
-    // Java compile config → VERSION_11
+    // Java compile config → VERSION_17
     tasks.withType(JavaCompile::class.java).configureEach {
-        sourceCompatibility = JavaVersion.VERSION_11.toString()
-        targetCompatibility = JavaVersion.VERSION_11.toString()
+        sourceCompatibility = JavaVersion.VERSION_17.toString()
+        targetCompatibility = JavaVersion.VERSION_17.toString()
+    }
+
+    // Ensure JVM toolchain consistency for all projects
+    plugins.withId("com.android.application") {
+        extensions.findByType(com.android.build.gradle.AppExtension::class.java)?.apply {
+            compileOptions {
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
+            }
+        }
+    }
+
+    plugins.withId("com.android.library") {
+        extensions.findByType(com.android.build.gradle.LibraryExtension::class.java)?.apply {
+            compileOptions {
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
+            }
+        }
     }
 }
 

@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../widgets/app_drawer.dart';
+import '../tailwind.dart';
 
 class EmergencyPage extends StatefulWidget {
   const EmergencyPage({super.key});
@@ -48,7 +49,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
   }
 
   Future<void> _load() async {
-    final bases = ['http://10.0.2.2:5000', 'http://localhost:5000'];
+    final bases = ['https://backend-6tzt.onrender.com'];
     for (final b in bases) {
       try {
         final uri = Uri.parse('$b/api/facilities');
@@ -126,7 +127,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
       drawer: const AppDrawer(),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: EdgeInsets.all(AppTailwind.spacing3),
           child: Column(children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               _searching
@@ -155,9 +156,8 @@ class _EmergencyPageState extends State<EmergencyPage> {
                             });
                           })
                     ]))
-                  : const Text('Emergency',
-                      style:
-                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  : Text('Emergency',
+                      style: AppTailwind.heading1),
               Row(children: [
                 IconButton(
                     icon: const Icon(Icons.search),
@@ -188,8 +188,8 @@ class _EmergencyPageState extends State<EmergencyPage> {
             ),
             const SizedBox(height: 12),
             const Text('Nearest Emergency Hospitals',
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
+                style: AppTailwind.heading2),
+            const SizedBox(height: AppTailwind.spacing2),
             Expanded(
               child: _near.isEmpty
                   ? const Center(child: Text('No hospitals found'))

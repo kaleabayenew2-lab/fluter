@@ -28,7 +28,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
   final List<String> _messages = [];
   bool _viaTelegram = false;
   bool _waitingAdminReset = false;
-  String? _adminPassword;
   String? _adminResetPassword;
   Timer? _adminPwdPollTimer;
   String? _adminPasswordCheckMessage;
@@ -339,8 +338,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     setState(() {
       _loading = true;
       _waitingAdminReset = false;
-      _adminPassword = null;
-      _adminPasswordCheckMessage = null;
       _adminResetPassword = null;
     });
     _adminPwdPollTimer?.cancel();
@@ -390,40 +387,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     }
   }
 
-  Future<void> _checkAdminDefaultPassword() async {
-    setState(() {
-      _loading = true;
-      _adminPasswordCheckMessage = null;
-    });
-    try {
-      final res = await Api.post('/users/login', {
-        'email': _email.text.trim(),
-        'password': _adminDefaultPassword.text.trim(),
-      });
-      if (res['token'] != null) {
-        setState(() {
-          _adminPasswordCheckMessage =
-              'Default password is correct! You are now logged in.';
-        });
-        await Future.delayed(const Duration(milliseconds: 800));
-        if (mounted) {
-          Navigator.of(context).pop(); // Go back to login page
-        }
-      } else {
-        setState(() {
-          _adminPasswordCheckMessage = 'Default password is incorrect.';
-        });
-      }
-    } catch (e) {
-      setState(() {
-        _adminPasswordCheckMessage = 'Default password is incorrect.';
-      });
-    } finally {
-      setState(() {
-        _loading = false;
-      });
-    }
-  }
 
   Future<void> _requestReset() async {
     setState(() {

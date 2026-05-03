@@ -44,7 +44,9 @@ class ConnectivityService {
       final result = await _connectivity.checkConnectivity();
       if (result is ConnectivityResult) {
         if (result == ConnectivityResult.none) return false;
-      } else      if (result.every((r) => r == ConnectivityResult.none)) return false;
+      } else {
+        if (result.every((r) => r == ConnectivityResult.none)) return false;
+      }
     
 
       // Web builds cannot use dart:io InternetAddress.lookup reliably.

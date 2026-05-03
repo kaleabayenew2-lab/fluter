@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter/services.dart';
-import '../services/auth.dart';
 import '../services/api.dart';
+import '../services/auth.dart';
 
 class AgentPage extends StatefulWidget {
   const AgentPage({super.key});
@@ -24,8 +24,7 @@ class _AgentPageState extends State<AgentPage> {
   String? _message;
   String? _facilityId;
 
-  final AuthService _auth = AuthService.instance;
-  // facility form fields
+    // facility form fields
   String _facilityType = 'hospital';
   String _hospitalType = 'General Hospitals';
   final List<String> _hospitalTypeOptions = [
@@ -214,14 +213,12 @@ class _AgentPageState extends State<AgentPage> {
       'Pharmacovigilance',
       'Monitoring illegal drugs',
       'Public health drug programs',
-      'Policy implementation',
-      'Drug information services',
-      'Training and supervision'
+      'Drug safety monitoring',
+      'Policy development',
+      'Community education'
     ]
   };
   String _ownership = 'Private';
-  final List<String> _hospitalServiceOptions = [];
-  final List<String> _pharmacyServiceOptions = [];
   final Set<String> _selectedServices = {};
   final _altPhone = TextEditingController();
   String _opening = '24/7'; // or 'custom'

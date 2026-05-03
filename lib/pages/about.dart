@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../tailwind.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -43,10 +44,13 @@ class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About')),
+      appBar: AppBar(
+        title: Text('About', style: AppTailwind.heading2),
+        backgroundColor: AppTailwind.primaryBlue,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(AppTailwind.spacing4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -56,14 +60,14 @@ class AboutPage extends StatelessWidget {
                     radius: 36,
                     child: Icon(Icons.local_hospital, size: 36),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppTailwind.spacing3),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(_appName,
                           style: TextStyle(
                               fontSize: 22, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppTailwind.spacing1),
                       Text('Version $_version',
                           style: const TextStyle(color: Colors.grey)),
                     ],
@@ -104,7 +108,7 @@ class AboutPage extends StatelessWidget {
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               Padding(
-                padding: const EdgeInsets.only(left: 8.0),
+                padding: EdgeInsets.only(left: AppTailwind.spacing2),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: const [
@@ -141,7 +145,7 @@ class AboutPage extends StatelessWidget {
                         const Text('• In-app chat and persistent messages'),
                         const Text(
                             '• Improved offline map support and routing'),
-                        const SizedBox(height: 12),
+                        SizedBox(height: AppTailwind.spacing3),
                         TextButton(
                             onPressed: () => _openLink(_roadmap),
                             child: const Text('View full roadmap')),
@@ -160,7 +164,7 @@ class AboutPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text('See recent releases and notable changes.'),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: AppTailwind.spacing2),
                         TextButton(
                             onPressed: () => _openLink(_changelog),
                             child: const Text('View changelog')),
@@ -198,7 +202,7 @@ class AboutPage extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 12.0, bottom: 12.0),
+                    padding: EdgeInsets.only(left: AppTailwind.spacing3, bottom: AppTailwind.spacing3),
                     child: TextButton(
                         onPressed: () => _openLink(_privacy),
                         child: const Text('Open privacy policy')),
@@ -293,12 +297,12 @@ class AboutPage extends StatelessWidget {
 
               // Credits
               const Text('Credits',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              const Text('• Development: FindMed team'),
-              const Text('• UI/UX: Design team'),
-              const Text('• Data contributors and local partners'),
-              const Text('• Special thanks to the open-source community'),
+                  style: AppTailwind.heading2),
+              const SizedBox(height: AppTailwind.spacing2),
+              const Text('• Development: FindMed team', style: AppTailwind.bodyMedium),
+              const Text('• UI/UX: Design team', style: AppTailwind.bodyMedium),
+              const Text('• Data contributors and local partners', style: AppTailwind.bodyMedium),
+              const Text('• Special thanks to open-source community', style: AppTailwind.bodyMedium),
 
               const SizedBox(height: 16),
 
@@ -309,7 +313,7 @@ class AboutPage extends StatelessWidget {
                   child: const Text('Report a bug or request a feature'),
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: AppTailwind.spacing8),
             ],
           ),
         ),
